@@ -1,0 +1,672 @@
+/* ========================================
+   RESET & GENERAL STYLES
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    color: #1f2937;
+
+    /* Background image + overlay */
+    background:
+        linear-gradient(
+            rgba(238, 239, 241, 0),
+            rgba(220, 226, 235, 0.2)
+        ),
+        url("https://thumbs.dreamstime.com/b/office-table-background-clean-professional-workplace-theme-image-370286040.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* ========================================
+   MAIN TODO CONTAINER
+======================================== */
+
+.todo-container {
+    width: 100%;
+    max-width: 600px;
+
+    padding: 38px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.18),
+        0 5px 15px rgba(0, 0, 0, 0.06);
+
+    animation: containerAppear 0.5s ease;
+
+    font-family: Georgia, serif;
+}
+
+
+/* ========================================
+   CONTAINER ANIMATION
+======================================== */
+
+@keyframes containerAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.todo-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.todo-header h1 {
+    font-family: Georgia, serif;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    color: #4f46e5;
+
+    letter-spacing: -0.7px;
+
+    margin-bottom: 8px;
+}
+
+.todo-header p {
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    color: #6b7280;
+}
+
+
+/* ========================================
+   INPUT SECTION
+======================================== */
+
+.input-section {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.input-section input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe1ea;
+
+    border-radius: 10px;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    color: #1f2937;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.input-section input::placeholder {
+    color: #9ca3af;
+}
+
+.input-section input:focus {
+    background: #ffffff;
+
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+
+/* ========================================
+   ADD BUTTON
+======================================== */
+
+.input-section button {
+    padding: 14px 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #4f46e5;
+
+    color: #ffffff;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 12px rgba(79, 70, 229, 0.25);
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.input-section button:hover {
+    background: #4338ca;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(79, 70, 229, 0.30);
+}
+
+.input-section button:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   TASK INFORMATION
+======================================== */
+
+.task-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    padding: 0 2px;
+
+    font-size: 13px;
+
+    color: #6b7280;
+}
+
+#taskCount {
+    font-weight: 600;
+
+    color: #4f46e5;
+}
+
+
+/* ========================================
+   CLEAR ALL BUTTON
+======================================== */
+
+#clearBtn {
+    border: none;
+
+    background: transparent;
+
+    color: #ef4444;
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#clearBtn:hover {
+    color: #dc2626;
+
+    text-decoration: underline;
+
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   TASK LIST
+======================================== */
+
+#taskList {
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    /*
+       Scrollable task area
+    */
+    max-height: 280px;
+
+    overflow-y: auto;
+
+    padding-right: 7px;
+}
+
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+#taskList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#taskList::-webkit-scrollbar-track {
+    background: #eef0f4;
+
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+    background: #b4b9c7;
+
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+}
+
+
+/* Firefox scrollbar */
+
+#taskList {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #b4b9c7
+        #eef0f4;
+}
+
+
+/* ========================================
+   TASK ITEM
+======================================== */
+
+.task-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-left: 5px solid #6366f1;
+
+    border-radius: 10px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+
+    border-color: #c7d2fe;
+}
+
+
+/* ========================================
+   CHECKBOX
+======================================== */
+
+.task-checkbox {
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+
+    accent-color: #4f46e5;
+}
+
+
+/* ========================================
+   TASK TEXT
+======================================== */
+
+.task-text {
+    flex: 1;
+
+    min-width: 0;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #374151;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+/* ========================================
+   COMPLETED TASK
+======================================== */
+
+.task-item.completed {
+    background: #f3f4f6;
+
+    border-left-color: #9ca3af;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+
+    color: #9ca3af;
+
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.task-actions {
+    display: flex;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+}
+
+.task-actions button {
+    border: none;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    font-family: Georgia, serif;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.task-actions button:hover {
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   EDIT BUTTON
+======================================== */
+
+.edit-btn {
+    background: #e0e7ff;
+
+    color: #4f46e5;
+}
+
+.edit-btn:hover {
+    background: #c7d2fe;
+}
+
+
+/* ========================================
+   DELETE BUTTON
+======================================== */
+
+.delete-btn {
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+
+/* ========================================
+   EMPTY MESSAGE
+======================================== */
+
+#emptyMessage {
+    text-align: center;
+
+    color: #9ca3af;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    padding: 30px 15px 20px;
+}
+
+
+/* ========================================
+   EMPTY MESSAGE ICON
+======================================== */
+
+#emptyMessage::before {
+    content: "✓";
+
+    width: 44px;
+
+    height: 44px;
+
+    margin: 0 auto 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.25);
+
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+
+        align-items: flex-start;
+
+        padding-top: 30px;
+
+        background-attachment: scroll;
+    }
+
+    .todo-container {
+        padding: 28px 20px;
+
+        border-radius: 18px;
+    }
+
+    .todo-header {
+        margin-bottom: 24px;
+    }
+
+    .todo-header h1 {
+        font-size: 26px;
+    }
+
+    .todo-header p {
+        font-size: 13px;
+    }
+
+    /* Input becomes vertical */
+
+    .input-section {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .input-section input,
+    .input-section button {
+        width: 100%;
+    }
+
+    .input-section button {
+        padding: 13px;
+    }
+
+    /* Scrollable list */
+
+    #taskList {
+        max-height: 300px;
+
+        padding-right: 5px;
+    }
+
+    /* Task item */
+
+    .task-item {
+        align-items: flex-start;
+
+        padding: 13px;
+    }
+
+    .task-text {
+        font-size: 13px;
+    }
+
+    /* Buttons */
+
+    .task-actions {
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+    .task-actions button {
+        padding: 6px 9px;
+    }
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 400px) {
+
+    .todo-container {
+        padding: 24px 16px;
+    }
+
+    .todo-header h1 {
+        font-size: 24px;
+    }
+
+    .task-item {
+        gap: 9px;
+    }
+
+    .task-actions button {
+        font-size: 11px;
+    }
+
+    #taskList {
+        max-height: 280px;
+    }
+}
