@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>To-Do List App</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+    <main class="todo-container">
+
+        <!-- Header -->
+        <header class="todo-header">
+            <h1>My To-Do List</h1>
+            <p>Organize your tasks and stay productive.</p>
+        </header>
+
+
+        <!-- Add Task Form -->
+        <form class="input-section" id="taskForm">
+
+            <label for="taskInput" class="sr-only">
+                Enter a task
+            </label>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a task..."
+                maxlength="100"
+                autocomplete="off"
+            >
+
+            <button type="submit" id="addBtn">
+                Add Task
+            </button>
+
+        </form>
+
+
+        <!-- Task Information -->
+        <div class="task-info">
+
+            <span id="taskCount">
+                0 tasks
+            </span>
+
+            <button type="button" id="clearBtn">
+                Clear All
+            </button>
+
+        </div>
+
+
+        <!-- Task List -->
+        <ul id="taskList"></ul>
+
+
+        <!-- Empty Message -->
+        <p id="emptyMessage">
+            No tasks yet. Add your first task!
+        </p>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
